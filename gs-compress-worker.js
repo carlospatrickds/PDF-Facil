@@ -48,7 +48,7 @@ self.onmessage = async (event) => {
         "-dGrayImageResolution=" + dpi,
         "-dDownsampleMonoImages=true",
         "-dMonoImageResolution=300",
-        ...(removeMetadata ? ["-dOmitInfoDate=true","-dOmitInfo=true"] : []),
+        ...(removeMetadata ? ["-dOmitInfo=true","-dOmitDate=true"] : []),
         "-dNOPAUSE","-dBATCH","-dSAFER","-dQUIET",
         "-sOutputFile="+outputName,inputName
       ],
