@@ -1,26 +1,21 @@
 # PDF Compactador Online
 
-Aplicação estática para GitHub Pages. O processamento é feito localmente no navegador por Ghostscript compilado para WebAssembly e executado em Web Worker.
+Protótipo estático para GitHub Pages. O processamento é feito no navegador com Ghostscript WebAssembly (worker).
 
-## Publicação
-O site usa a branch `main` e a pasta raiz. GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).
+## Publicar
+1. No repositório, abra Settings > Pages.
+2. Em Build and deployment, selecione Deploy from a branch.
+3. Escolha a branch main e a pasta /(root).
+4. Salve e aguarde a publicação.
+5. O endereço esperado será https://carlospatrickds.github.io/compacta-pdf/
 
-## Motor de compressão
-- Ghostscript WebAssembly, baseado no projeto [ghostscript-pdf-compress.wasm](https://github.com/laurentmmeyer/ghostscript-pdf-compress.wasm).
-- Binário WASM e runtime carregados sob demanda pelo jsDelivr (aprox. 14 MB).
-- Perfis: Screen 96 DPI, eBook 150 DPI, Printer 200 DPI e Prepress 300 DPI.
-- Processamento em Web Worker para manter a interface responsiva.
-- O PDF é lido no dispositivo e não é enviado a um servidor da aplicação.
+## Como a compactação funciona
+O Ghostscript (WASM) reescreve o PDF reduzindo a resolução das imagens e recomprimindo-as em JPEG. Os perfis de 72 a 200 DPI forçam a recompressão; o perfil de 300 DPI preserva as imagens quando possível. Se o resultado não ficar menor que o original, o app baixa o original e avisa.
 
-## Progresso
-Ghostscript WASM não fornece percentual confiável por página nesta integração. A interface informa as etapas reais e o tempo decorrido; não apresenta percentual fictício durante a execução.
+## Recursos
+- Progresso real por página e estimativa de tempo restante (lido da saída do Ghostscript).
+- Perfil "Personalizado": escolha DPI e qualidade JPEG.
+- Cache do motor via service worker (`sw.js`): após o primeiro uso o motor (~14 MB) não é baixado de novo e funciona offline. Requer HTTPS (GitHub Pages já atende) ou localhost.
 
-## Limitações importantes
-- Arquivos muito grandes podem exigir vários gigabytes de memória. PDFs na faixa de 400–500 MB podem falhar dependendo da RAM disponível e dos limites do navegador.
-- A entrada é carregada no heap do WebAssembly; esta implementação não faz processamento em blocos nem promete suporte ilimitado.
-- Preserve sempre o PDF original e confira páginas com fotografias, mapas, transparências, fontes e textos pequenos.
-- Documentos assinados digitalmente podem perder a validade da assinatura após reprocessamento.
-- Os perfis são presets do Ghostscript combinados com resolução-alvo; o resultado depende do conteúdo do PDF.
-
-## Licença
-Ghostscript é distribuído sob AGPL-3.0 ou licença comercial pela Artifex. O runtime WASM utilizado deriva de projeto AGPL-3.0. Este projeto deve manter os avisos de licença e disponibilizar o código-fonte correspondente conforme as obrigações aplicáveis da AGPL-3.0. Consulte a licença antes de redistribuir ou oferecer o serviço publicamente.
+## Privacidade
+O arquivo é lido e processado no dispositivo do visitante; não é enviado para um servidor da aplicação. O motor Ghostscript é carregado de CDN na primeira abertura, portanto é necessária conexão com a internet.
