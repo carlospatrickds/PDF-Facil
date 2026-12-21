@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#986d00">
+<title>Imagens para PDF — PDF Compactador</title>
+<link rel="stylesheet" href="styles.css?v=3.1"><link rel="stylesheet" href="imagens-pdf.css?v=1.0">
+</head>
+<body class="images-page">
+<header class="topbar"><a class="brand" href="./"><span class="brand-icon image-brand-icon">PDF</span><span>PDF Compactador</span></a>
+<nav class="topnav" aria-label="Ferramentas"><a href="./">Compactar PDF</a><a href="juntar-pdf.html">Juntar PDFs</a><a class="active" href="imagens-para-pdf.html">Imagens para PDF</a></nav>
+<span class="privacy"><i></i> Processamento local no navegador</span></header>
+<main class="shell image-shell">
+<section class="intro"><div class="eyebrow">FERRAMENTA GRATUITA · IMAGENS PARA PDF</div><h1>Suas imagens em PDF.<br><em>Do seu jeito.</em></h1><p>Escolha imagens ou fotografe documentos com a câmera. Organize as páginas e crie seu PDF.</p></section>
+<section class="workspace image-workspace" aria-label="Converter imagens em PDF">
+<div id="image-dropzone" class="dropzone image-dropzone" tabindex="0" role="button" aria-label="Selecionar imagens">
+<div class="image-art" aria-hidden="true">▧<span>＋</span></div><h2>Adicione suas imagens</h2><p>Arraste imagens para cá ou escolha arquivos do dispositivo.</p>
+<div class="image-actions"><button id="image-browse" class="image-outline" type="button">▧ Selecionar imagens</button><button id="camera-open" class="image-camera" type="button">◎ Abrir câmera</button></div>
+<small>JPG, JPEG, PNG e WEBP · Processamento local</small><input id="image-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+</div>
+<section id="image-list-section" class="image-list-section hidden"><div class="image-list-heading"><div><h2>Organize suas páginas</h2><p id="image-summary">0 imagens</p></div><button id="image-add" class="image-outline" type="button">＋ Adicionar imagens</button></div><div id="image-grid" class="image-grid"></div><p class="image-hint">Arraste as miniaturas para alterar a ordem. Use as setas para ajustes precisos.</p></section>
+<section class="image-options"><div class="section-heading"><h3>Configurações do PDF</h3><span>PERSONALIZE O RESULTADO</span></div>
+<div class="image-fields"><label>Papel<select id="paper"><option value="a4">A4</option><option value="letter">Carta</option><option value="original">Tamanho proporcional à imagem</option></select></label>
+<label>Orientação<select id="orientation"><option value="auto">Automática (pela imagem)</option><option value="portrait">Retrato</option><option value="landscape">Paisagem</option></select></label>
+<label>Margens<select id="margins"><option value="0">Sem margem</option><option value="18" selected>Pequena</option><option value="36">Grande</option></select></label>
+<label>Qualidade<select id="quality"><option value="0.65">Econômica</option><option value="0.82" selected>Padrão</option><option value="0.95">Alta</option></select></label></div>
+<label class="field-label image-filename-label" for="image-filename">Nome do PDF para baixar</label><div class="image-name-field"><input id="image-filename" value="imagens_convertidas" maxlength="100"><span>.pdf</span></div>
+<div class="notice image-notice"><b>Privacidade:</b> as imagens são processadas no seu dispositivo e não são enviadas para um servidor.</div>
+<button id="image-create" class="primary image-primary" disabled>Criar PDF <span>→</span></button></section>
+<section id="image-progress" class="progress-area hidden" aria-live="polite"><div class="progress-head"><strong id="image-progress-label">Preparando...</strong><span id="image-progress-value">0%</span></div><div class="progress-track"><div id="image-progress-bar"></div></div><p id="image-progress-detail"></p></section>
+<section id="image-result" class="result hidden"><div class="success-icon image-success">✓</div><h3>PDF criado com sucesso</h3><div class="image-result-summary"><span id="image-result-pages">0 páginas</span><span id="image-result-size">0 MB</span></div><a id="image-download" class="primary image-primary download" download="imagens_convertidas.pdf">Baixar PDF ↓</a><button id="image-reset" class="secondary">Criar outro PDF</button></section>
+</section><footer><span>PDF Compactador Online</span><span>Suas imagens permanecem no seu dispositivo.</span></footer>
+</main>
+<div id="camera-modal" class="camera-modal hidden" role="dialog" aria-modal="true" aria-labelledby="camera-title"><div class="camera-box"><div class="camera-head"><div><h2 id="camera-title">Fotografar documento</h2><p>Capture uma ou várias páginas.</p></div><button id="camera-close" class="camera-close" aria-label="Fechar câmera">×</button></div><video id="camera-video" autoplay playsinline></video><canvas id="camera-canvas" hidden></canvas><div class="camera-controls"><button id="camera-switch" class="image-outline" type="button">↻ Trocar câmera</button><button id="camera-capture" class="camera-capture" type="button">● Fotografar</button></div><p id="camera-status" class="camera-status">Permita o acesso à câmera para começar.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="imagens-pdf.js?v=1.0"></script>
+</body></html>
