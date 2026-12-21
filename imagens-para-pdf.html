@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#986d00">
 <title>Imagens para PDF — PDF Compactador</title>
-<link rel="stylesheet" href="styles.css?v=3.2"><link rel="stylesheet" href="imagens-pdf.css?v=1.1">
+<link rel="stylesheet" href="styles.css?v=3.2"><link rel="stylesheet" href="imagens-pdf.css?v=1.2">
 </head>
 <body class="images-page">
 <header class="topbar"><a class="brand" href="./"><span class="brand-icon image-brand-icon">PDF</span><span>PDF Compactador</span></a>
@@ -17,7 +17,7 @@
 <div class="image-actions"><button id="image-browse" class="image-outline" type="button">▧ Selecionar imagens</button><button id="camera-open" class="image-camera" type="button">◎ Abrir câmera</button></div>
 <small>JPG, JPEG, PNG e WEBP · Processamento local</small><input id="image-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><input id="image-replace-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 </div>
-<section id="image-list-section" class="image-list-section hidden"><div class="image-list-heading"><div><h2>Organize suas páginas</h2><p id="image-summary">0 imagens</p></div><button id="image-add" class="image-outline" type="button">＋ Adicionar imagens</button></div><div id="image-grid" class="image-grid"></div><p class="image-hint">No celular, use as setas para mudar a ordem. Toque na miniatura para ampliar.</p></section>
+<section id="image-list-section" class="image-list-section hidden"><div class="image-list-heading"><div><h2>Organize suas páginas</h2><p id="image-summary">0 imagens</p></div><div class="image-list-actions"><button id="image-add" class="image-outline" type="button">＋ Adicionar imagens</button><button id="image-camera-add" class="image-camera" type="button">◎ Abrir câmera</button></div></div><div id="image-grid" class="image-grid"></div><p class="image-hint">No celular, use as setas para mudar a ordem. Toque na miniatura para ampliar.</p></section>
 <section class="image-options"><div class="section-heading"><h3>Configurações do PDF</h3><span>PERSONALIZE O RESULTADO</span></div>
 <div class="image-fields"><label>Papel<select id="paper"><option value="a4">A4</option><option value="letter">Carta</option><option value="original">Tamanho proporcional à imagem</option></select></label>
 <label>Orientação<select id="orientation"><option value="auto">Automática (pela imagem)</option><option value="portrait">Retrato</option><option value="landscape">Paisagem</option></select></label>
@@ -34,5 +34,5 @@
 <div id="camera-modal" class="camera-modal hidden" role="dialog" aria-modal="true" aria-labelledby="camera-title"><div class="camera-box"><div class="camera-head"><div><h2 id="camera-title">Fotografar documento</h2><p>Capture uma ou várias páginas.</p></div><button id="camera-close" class="camera-close" aria-label="Fechar câmera">×</button></div><video id="camera-video" autoplay playsinline></video><canvas id="camera-canvas" hidden></canvas><div class="camera-controls"><button id="camera-switch" class="image-outline" type="button">↻ Trocar câmera</button><button id="camera-capture" class="camera-capture" type="button">● Fotografar</button></div><p id="camera-status" class="camera-status">Permita o acesso à câmera para começar.</p></div></div>
 
 <div id="crop-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="crop-title"><div class="crop-box"><div class="camera-head"><div><h2 id="crop-title">Recortar imagem</h2><p>Arraste sobre a imagem para selecionar a área que deseja manter.</p></div><button id="crop-close" class="camera-close" type="button" aria-label="Fechar recorte">×</button></div><div class="crop-stage"><canvas id="crop-canvas"></canvas></div><div class="crop-actions"><button id="crop-cancel" class="image-outline" type="button">Cancelar</button><button id="crop-apply" class="image-camera" type="button" disabled>Aplicar recorte</button></div><p id="crop-status" class="crop-status">Toque e arraste para marcar a área.</p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="imagens-pdf.js?v=1.3"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="imagens-pdf.js?v=1.4"></script>
 </body></html>
