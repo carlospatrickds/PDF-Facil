@@ -9,3 +9,5 @@
 .custom-panel small{color:var(--muted);font-size:12px}
 #progress-bar.indeterminate{width:35%!important;animation:gsslide 1.2s ease-in-out infinite}
 @keyframes gsslide{0%{margin-left:-35%}100%{margin-left:100%}}
+
+.topnav{display:flex;align-items:center;gap:7px;margin-left:auto;margin-right:22px}.topnav a{font-size:12px;text-decoration:none;color:#64748b;font-weight:700;padding:9px 12px;border-radius:8px}.topnav a:hover,.topnav a.active{color:#1d4ed8;background:#eff6ff}@media(max-width:600px){.topbar{gap:8px}.topnav{margin:0;gap:0}.topnav a{padding:7px 8px;font-size:10px}}
