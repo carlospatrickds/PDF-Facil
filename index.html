@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>PDF Compactador Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon">PDF</span><span>Compactador</span></a>
+    <span class="privacy"><i></i> Processamento local no navegador</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">FERRAMENTA GRATUITA</div>
+      <h1>Seu PDF menor.<br><em>Sem complicação.</em></h1>
+      <p>Reduza o tamanho dos seus documentos para compartilhar, arquivar ou publicar na internet.</p>
+    </section>
+
+    <section class="workspace" aria-label="Compactar PDF">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Selecionar ou arrastar PDF">
+        <div class="upload-icon">↑</div>
+        <h2>Arraste seu PDF para cá</h2>
+        <p>ou <button id="browse" class="text-button" type="button">escolha um arquivo</button></p>
+        <small>O arquivo será processado no seu próprio dispositivo.</small>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="file-card" class="file-card hidden">
+        <div class="pdf-badge">PDF</div>
+        <div class="file-meta"><strong id="file-name">documento.pdf</strong><span id="file-size">0 MB</span></div>
+        <button id="remove" class="icon-button" type="button" aria-label="Remover arquivo">×</button>
+      </div>
+
+      <div class="settings">
+        <div class="section-heading"><h3>Configurações</h3><span>PERSONALIZE O RESULTADO</span></div>
+        <label class="field-label" for="profile">Perfil de compressão</label>
+        <select id="profile">
+          <option value="96">Leitura digital — 96 DPI</option>
+          <option value="150" selected>E-book — 150 DPI (recomendado)</option>
+          <option value="200">Alta qualidade — 200 DPI</option>
+          <option value="300">Impressão — 300 DPI</option>
+        </select>
+        <label class="check"><input id="metadata" type="checkbox" checked><span><b>Remover metadados</b><small>Autor, título, assunto e informações XMP, quando suportado.</small></span></label>
+        <div class="notice"><b>Privacidade:</b> o processamento ocorre localmente. O PDF não é enviado para um servidor.</div>
+        <button id="compress" class="primary" type="button" disabled>Compactar PDF <span>→</span></button>
+      </div>
+
+      <div id="progress-area" class="progress-area hidden">
+        <div class="progress-head"><strong id="progress-label">Preparando...</strong><span id="progress-value">0%</span></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <p id="progress-detail">O navegador está processando o documento.</p>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="success-icon">✓</div>
+        <h3>Processamento concluído</h3>
+        <div class="stats">
+          <div><small>Original</small><strong id="original-size">—</strong></div>
+          <div><small>Compactado</small><strong id="final-size">—</strong></div>
+          <div><small>Redução</small><strong id="saving">—</strong></div>
+        </div>
+        <a id="download" class="primary download" download="documento_compactado.pdf">Baixar PDF compactado ↓</a>
+        <button id="again" class="secondary" type="button">Compactar outro arquivo</button>
+      </div>
+    </section>
+    <footer><span>PDF Compactador Online</span><span>Seus documentos permanecem no seu dispositivo.</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
