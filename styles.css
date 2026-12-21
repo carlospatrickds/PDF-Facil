@@ -17,3 +17,5 @@
 
 /* Ícones e links de contato do rodapé */
 .footer-contact-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px}.footer-contact-link svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.footer-contact-link:first-of-type svg{stroke:#16a34a}@media(max-width:600px){.footer-contact-link{justify-content:center}}
+
+.footer-local{display:inline-flex;align-items:center;gap:7px}.footer-local i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
