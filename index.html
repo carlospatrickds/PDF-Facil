@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172554">
   <title>PDF Compactador Online</title>
-  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.3">
 </head>
 <body>
   <header class="topbar">
@@ -42,7 +42,13 @@
           <option value="150" selected>E-book — 150 DPI (recomendado)</option>
           <option value="200">Alta qualidade — 200 DPI</option>
           <option value="300">Impressão — 300 DPI</option>
+          <option value="custom">Personalizado</option>
         </select>
+        <div id="custom-panel" class="custom-panel hidden">
+          <label class="custom-row">Resolução: <b id="custom-dpi-out">150 DPI</b><input id="custom-dpi" type="range" min="72" max="300" step="1" value="150"></label>
+          <label class="custom-row">Qualidade JPEG: <b id="custom-quality-out">75%</b><input id="custom-quality" type="range" min="20" max="95" step="1" value="75"></label>
+          <small>Valores menores geram arquivos menores, com possível perda de detalhes.</small>
+        </div>
         <label class="check"><input id="metadata" type="checkbox" checked><span><b>Remover metadados</b><small>Autor, título, assunto e informações XMP, quando suportado.</small></span></label>
         <div class="notice"><b>Privacidade:</b> o processamento ocorre localmente. O PDF não é enviado para um servidor.</div>
         <button id="compress" class="primary" type="button" disabled>Compactar PDF <span>→</span></button>
@@ -55,6 +61,7 @@
       </div>
 
       <div id="result" class="result hidden">
+        <p id="result-note" class="result-note hidden"></p>
         <div class="success-icon">✓</div>
         <h3>Processamento concluído</h3>
         <div class="stats">
@@ -68,6 +75,6 @@
     </section>
     <footer><span>PDF Compactador Online</span><span>Seus documentos permanecem no seu dispositivo.</span></footer>
   </main>
-  <script src="app.js?v=2.1"></script>
+  <script src="app.js?v=2.3"></script>
 </body>
 </html>
