@@ -16,3 +16,8 @@
 .preview-modal{position:fixed;inset:0;z-index:30;background:#111827e8;display:grid;place-items:center;padding:16px}.preview-box{width:min(100%,760px);max-height:94vh;background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}.preview-head{display:flex;justify-content:space-between;align-items:center;color:#334155}.preview-box>img{display:block;max-width:100%;width:auto;height:auto;max-height:75vh;object-fit:contain;margin:auto;background:#f8fafc;border-radius:8px}.preview-controls{display:flex;justify-content:space-between;gap:10px}.preview-controls button:disabled{opacity:.35;cursor:default}
 .image-thumb{cursor:zoom-in;position:relative}.image-thumb:after{content:"Ampliar";position:absolute;right:6px;bottom:6px;background:#172554cc;color:white;font-size:10px;padding:3px 7px;border-radius:5px;opacity:0;transition:opacity .15s}.image-thumb:hover:after{opacity:1}
 @media(max-width:600px){.preview-box{padding:10px}.preview-box>img{max-height:72vh}.preview-controls button{flex:1}}
+
+/* Controles individuais das páginas */
+.image-card-actions{flex-wrap:wrap}.image-card-actions button{width:29px;height:29px;font-size:14px;touch-action:manipulation}.image-card-actions button.replace-image{width:auto;padding:0 7px;font-size:10px;font-weight:700;color:var(--img-dark)}
+.image-thumb img{transition:transform .18s ease}.image-card-name{max-width:100%}
+@media(max-width:600px){.image-grid{gap:9px}.image-card{padding:7px}.image-card-actions{gap:4px}.image-card-actions button{width:32px;height:32px}.image-card-actions button.replace-image{width:auto}.image-hint{line-height:1.5}}
