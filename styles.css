@@ -14,3 +14,6 @@
 
 .site-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;color:#94a3b8;font-size:11px;padding:22px 2px}.footer-brand,.footer-contact{display:flex;flex-direction:column;gap:5px}.footer-brand strong{color:#64748b;font-size:12px}.footer-contact{align-items:flex-end;text-align:right}.footer-contact strong{color:#475569;font-size:12px}.footer-contact a{color:#64748b;text-decoration:none}.footer-contact a:hover{color:var(--blue);text-decoration:underline}
 @media(max-width:600px){.site-footer{align-items:center;flex-direction:column;text-align:center;gap:16px}.footer-contact{align-items:center;text-align:center}}
+
+/* Ícones e links de contato do rodapé */
+.footer-contact-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px}.footer-contact-link svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.footer-contact-link:first-of-type svg{stroke:#16a34a}@media(max-width:600px){.footer-contact-link{justify-content:center}}
