@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4930A5">
+  <title>Juntar PDFs Online — PDF Compactador</title>
+  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="juntar-pdf.css?v=1.0">
+</head>
+<body class="merge-page">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon merge-brand-icon">PDF</span><span>PDF Compactador</span></a>
+    <nav class="topnav" aria-label="Ferramentas">
+      <a href="./">Compactar PDF</a>
+      <a class="active" href="juntar-pdf.html">Juntar PDFs</a>
+    </nav>
+    <span class="privacy"><i></i> Processamento local no navegador</span>
+  </header>
+  <main class="shell merge-shell">
+    <section class="intro">
+      <div class="eyebrow">FERRAMENTA GRATUITA · JUNTAR PDFs</div>
+      <h1>Seus PDFs juntos.<br><em>Na ordem que quiser.</em></h1>
+      <p>Combine vários documentos em um único PDF. Organize os arquivos e escolha o nome do resultado.</p>
+    </section>
+
+    <section class="workspace merge-workspace" aria-label="Juntar arquivos PDF">
+      <div id="merge-dropzone" class="dropzone merge-dropzone" tabindex="0" role="button" aria-label="Adicionar arquivos PDF">
+        <div class="merge-upload-art" aria-hidden="true">
+          <span class="merge-file file-one">PDF</span><span class="merge-file file-two">PDF</span><span class="merge-file file-three">PDF</span>
+          <span class="merge-tray">↓</span>
+        </div>
+        <h2>Arraste seus PDFs para cá</h2>
+        <p>Você pode adicionar vários arquivos de uma vez</p>
+        <button id="merge-browse" class="merge-outline-button" type="button">＋ Selecionar arquivos</button>
+        <small>Os documentos permanecem no seu dispositivo.</small>
+        <input id="merge-files" type="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+
+      <section id="merge-list-section" class="merge-list-section hidden" aria-label="Arquivos selecionados">
+        <div class="merge-list-heading">
+          <div><h2>Organize seus documentos</h2><p id="merge-summary">0 arquivos selecionados</p></div>
+          <button id="merge-add" class="merge-outline-button" type="button">＋ Adicionar PDFs</button>
+        </div>
+        <div class="merge-columns"><span>ORDEM</span><span>DOCUMENTO</span><span>PÁGINAS</span><span>AÇÕES</span></div>
+        <ol id="merge-file-list" class="merge-file-list"></ol>
+        <p class="merge-hint">Arraste os cartões para mudar a ordem. Você também pode usar as setas.</p>
+      </section>
+
+      <section class="merge-options">
+        <div class="section-heading"><h3>Arquivo final</h3><span>PERSONALIZE O RESULTADO</span></div>
+        <label class="field-label" for="merge-filename">Nome do PDF para baixar</label>
+        <div class="merge-name-field"><input id="merge-filename" type="text" value="documentos_unidos" maxlength="100" autocomplete="off"><span>.pdf</span></div>
+        <div class="notice merge-notice"><b>Privacidade:</b> a união é feita localmente no navegador. Seus PDFs não são enviados para um servidor.</div>
+        <button id="merge-submit" class="primary merge-primary" type="button" disabled>JUNTAR PDFs <span>→</span></button>
+      </section>
+
+      <section id="merge-progress" class="progress-area hidden" aria-live="polite">
+        <div class="progress-head"><strong id="merge-progress-label">Preparando documentos...</strong><span id="merge-progress-value">0%</span></div>
+        <div class="progress-track"><div id="merge-progress-bar"></div></div>
+        <p id="merge-progress-detail">Aguarde enquanto os documentos são combinados.</p>
+      </section>
+
+      <section id="merge-result" class="result hidden" aria-live="polite">
+        <div class="success-icon merge-success">✓</div>
+        <h3>PDF criado com sucesso</h3>
+        <div class="merge-result-summary"><span id="merge-result-pages">0 páginas</span><span id="merge-result-size">0 MB</span></div>
+        <a id="merge-download" class="primary merge-primary download" download="documentos_unidos.pdf">Baixar PDF ↓</a>
+        <button id="merge-reset" class="secondary" type="button">Juntar outros documentos</button>
+      </section>
+    </section>
+    <footer><span>PDF Compactador Online</span><span>Seus documentos permanecem no seu dispositivo.</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="juntar-pdf.js?v=1.0"></script>
+</body>
+</html>
