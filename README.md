@@ -1,18 +1,26 @@
 # PDF Compactador Online
 
-Protótipo estático para GitHub Pages. O processamento é feito no navegador com pdf-lib.
+Aplicação estática para GitHub Pages. O processamento é feito localmente no navegador por Ghostscript compilado para WebAssembly e executado em Web Worker.
 
-## Publicar
-1. No repositório, abra Settings > Pages.
-2. Em Build and deployment, selecione Deploy from a branch.
-3. Escolha a branch main e a pasta /(root).
-4. Salve e aguarde a publicação.
-5. O endereço esperado será https://carlospatrickds.github.io/compacta-pdf/
+## Publicação
+O site usa a branch `main` e a pasta raiz. GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).
 
-## Estado atual
-Esta é uma primeira interface funcional de upload, leitura/regravação e download. A biblioteca pdf-lib pode regravar a estrutura e remover metadados básicos, mas NÃO faz redução de resolução nem recompressão das imagens incorporadas. Por isso, os perfis DPI exibidos na tela ainda não alteram a resolução das imagens. O tamanho final pode diminuir pouco, permanecer semelhante ou até aumentar.
+## Motor de compressão
+- Ghostscript WebAssembly, baseado no projeto [ghostscript-pdf-compress.wasm](https://github.com/laurentmmeyer/ghostscript-pdf-compress.wasm).
+- Binário WASM e runtime carregados sob demanda pelo jsDelivr (aprox. 14 MB).
+- Perfis: Screen 96 DPI, eBook 150 DPI, Printer 200 DPI e Prepress 300 DPI.
+- Processamento em Web Worker para manter a interface responsiva.
+- O PDF é lido no dispositivo e não é enviado a um servidor da aplicação.
 
-O próximo passo técnico é integrar um mecanismo real de processamento de imagens em JavaScript/WebAssembly, sem rasterizar páginas inteiras, e testar PDFs grandes. Navegadores podem precisar de bastante memória para arquivos de centenas de MB.
+## Progresso
+Ghostscript WASM não fornece percentual confiável por página nesta integração. A interface informa as etapas reais e o tempo decorrido; não apresenta percentual fictício durante a execução.
 
-## Privacidade
-O arquivo é lido e processado no dispositivo do visitante; não é enviado para um servidor da aplicação. A biblioteca pdf-lib é carregada de CDN, portanto a primeira abertura requer conexão com a internet.
+## Limitações importantes
+- Arquivos muito grandes podem exigir vários gigabytes de memória. PDFs na faixa de 400–500 MB podem falhar dependendo da RAM disponível e dos limites do navegador.
+- A entrada é carregada no heap do WebAssembly; esta implementação não faz processamento em blocos nem promete suporte ilimitado.
+- Preserve sempre o PDF original e confira páginas com fotografias, mapas, transparências, fontes e textos pequenos.
+- Documentos assinados digitalmente podem perder a validade da assinatura após reprocessamento.
+- Os perfis são presets do Ghostscript combinados com resolução-alvo; o resultado depende do conteúdo do PDF.
+
+## Licença
+Ghostscript é distribuído sob AGPL-3.0 ou licença comercial pela Artifex. O runtime WASM utilizado deriva de projeto AGPL-3.0. Este projeto deve manter os avisos de licença e disponibilizar o código-fonte correspondente conforme as obrigações aplicáveis da AGPL-3.0. Consulte a licença antes de redistribuir ou oferecer o serviço publicamente.
