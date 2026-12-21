@@ -54,7 +54,7 @@
     try{
       const buffer=await selected.arrayBuffer();
       const p=profiles[$("profile").value]||profiles["150"];
-      activeWorker=new Worker("./gs-compress-worker.js");
+      activeWorker=new Worker("./gs-compress-worker.js?v=2.1");
       activeWorker.onmessage=(event)=>{
         const data=event.data||{};
         if(data.type==="progress"){
