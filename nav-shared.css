@@ -1,92 +1,15 @@
-/* Navegação global padronizada — cinco ferramentas */
-.topbar{
-  height:68px !important;
-  min-height:68px !important;
-  padding:0 max(24px,calc((100% - 1080px)/2)) !important;
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  align-items:center !important;
-  gap:18px !important;
-}
-.topbar .brand{
-  flex:0 0 auto !important;
-  white-space:nowrap !important;
-  font-size:15px !important;
-  gap:10px !important;
-}
-.topnav{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-end !important;
-  gap:4px !important;
-  margin:0 0 0 auto !important;
-  padding:0 !important;
-  min-width:0 !important;
-  width:auto !important;
-  height:44px !important;
-  overflow-x:auto !important;
-  overflow-y:hidden !important;
-  white-space:nowrap !important;
-  scrollbar-width:none !important;
-  -webkit-overflow-scrolling:touch;
-}
-.topnav::-webkit-scrollbar{display:none}
-.topnav a{
-  display:inline-flex !important;
-  flex:0 0 auto !important;
-  align-items:center !important;
-  justify-content:center !important;
-  height:38px !important;
-  min-height:38px !important;
-  padding:0 12px !important;
-  margin:0 !important;
-  border:0 !important;
-  border-radius:10px !important;
-  font-size:12px !important;
-  line-height:1 !important;
-  font-weight:700 !important;
-  text-decoration:none !important;
-  white-space:nowrap !important;
-  box-sizing:border-box !important;
-}
-.topnav a.active{font-weight:800 !important}
-@media(max-width:760px){
-  .topbar{
-    height:auto !important;
-    min-height:0 !important;
-    padding:10px 12px 7px !important;
-    display:flex !important;
-    flex-wrap:wrap !important;
-    align-content:center !important;
-    gap:7px 12px !important;
-  }
-  .topbar .brand{
-    width:100% !important;
-    min-height:40px !important;
-    font-size:14px !important;
-    gap:10px !important;
-  }
-  .topbar .brand-icon{
-    width:40px !important;
-    height:40px !important;
-    border-radius:9px !important;
-    font-size:12px !important;
-  }
-  .topnav{
-    order:2 !important;
-    width:100% !important;
-    height:42px !important;
-    min-height:42px !important;
-    justify-content:flex-start !important;
-    gap:4px !important;
-    margin:0 !important;
-    padding:2px 0 !important;
-  }
-  .topnav a{
-    height:36px !important;
-    min-height:36px !important;
-    padding:0 12px !important;
-    border-radius:10px !important;
-    font-size:12px !important;
-  }
-}
+/* Navegação compartilhada: quatro ferramentas principais + menu de ferramentas complementares. */
+.topbar{height:68px!important;min-height:68px!important;padding:0 max(24px,calc((100% - 1080px)/2))!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:14px!important;box-sizing:border-box!important}
+.topbar .brand{flex:0 0 auto!important;white-space:nowrap!important;font-size:15px!important;gap:10px!important}
+.topnav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;margin:0 0 0 auto!important;padding:0!important;min-width:0!important;width:auto!important;height:44px!important;overflow:visible!important;white-space:nowrap!important}
+.topnav a{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;height:38px!important;min-height:38px!important;padding:0 11px!important;margin:0!important;border:0!important;border-radius:10px!important;font-size:12px!important;line-height:1!important;font-weight:700!important;text-decoration:none!important;white-space:nowrap!important;box-sizing:border-box!important}
+.topnav a.active{font-weight:800!important}
+.tools-menu{position:relative;flex:0 0 auto;margin-left:2px;z-index:30}
+.tools-menu-toggle{width:40px;height:40px;border:1px solid var(--line,#dbe2ea);border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.tools-menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:#334155}
+.tools-menu-panel{display:none;position:absolute;right:0;top:calc(100% + 9px);width:220px;padding:7px;background:#fff;border:1px solid #dbe2ea;border-radius:12px;box-shadow:0 12px 32px #0f172a20}
+.tools-menu.open .tools-menu-panel{display:grid;gap:3px}
+.tools-menu-panel a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 11px;border-radius:8px;text-decoration:none;color:#334155;font-size:13px;font-weight:700}
+.tools-menu-panel a:hover,.tools-menu-panel a.active{background:#f1f5f9}
+@media(max-width:760px){.topbar{height:60px!important;min-height:60px!important;padding:0 12px!important;display:flex!important;flex-wrap:nowrap!important;gap:8px!important}.topbar .brand{width:auto!important;min-width:0!important;flex:0 1 auto!important;min-height:40px!important;font-size:13px!important;gap:7px!important}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;max-width:145px}.topbar .brand-icon{width:36px!important;height:36px!important;min-width:36px!important;border-radius:9px!important;font-size:11px!important}.topnav{order:0!important;flex:1 1 auto!important;width:auto!important;height:40px!important;min-height:40px!important;justify-content:flex-end!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important}.topnav a{height:34px!important;min-height:34px!important;padding:0 7px!important;border-radius:8px!important;font-size:10px!important}.topnav a:nth-child(1){display:none!important}.tools-menu{margin-left:0}.tools-menu-toggle{width:36px;height:36px}.tools-menu-panel{position:fixed;top:56px;right:10px;width:min(240px,calc(100vw - 20px))}}
+@media(max-width:390px){.topbar .brand>span:last-child{max-width:105px}.topnav a{padding:0 5px!important;font-size:9px!important}}
