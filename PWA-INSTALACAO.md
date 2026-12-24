@@ -1,9 +1,9 @@
-# PDF Compactador Fácil — PWA
+# PDF Fácil Compactador — PWA
 
 O site pode ser instalado pelo navegador, abre em janela própria e funciona com ou sem internet.
 
 ## Configuração
-- Nome: PDF Compactador Fácil
+- Nome: PDF Fácil Compactador
 - Nome curto: PDF Fácil
 - Cor do tema: `#002b66`
 - Exibição: `standalone`
@@ -45,4 +45,4 @@ O Safari não oferece a instalação por botão; por isso ele não aparece.
 3. Abra o app pelo ícone uma vez, com internet, e aguarde cerca de um minuto.
 
 ## Ícones
-O arquivo `assets/logo.png` não existe no repositório. Os quatro ícones em `assets/icons` usam o desenho do documento com setas de compressão que o projeto já tinha.
+O desenho original está em `assets/logo.svg`. Os quatro PNG de `assets/icons` foram gerados a partir dele. No topo do site, o mesmo desenho aparece na cor de cada ferramenta.

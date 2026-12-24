@@ -1,4 +1,4 @@
-# PDF Compactador Online
+# PDF Fácil Compactador
 
 Protótipo estático para GitHub Pages. O processamento é feito no navegador com Ghostscript WebAssembly (worker).
 
