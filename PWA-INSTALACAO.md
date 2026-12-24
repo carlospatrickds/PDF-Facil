@@ -1,37 +1,18 @@
-# PDF Compactador Fácil — PWA
+# PDF Compactador Fácil — PWA com modo offline
 
-O site foi preparado para instalação pelo navegador, sem service worker e sem suporte offline. A instalação abre o site em uma janela própria e continua buscando a versão publicada no endereço oficial.
+## Comportamento
+- Online: as páginas HTML são obtidas da publicação atual; arquivos estáticos usam cache com atualização em segundo plano. Bibliotecas externas são armazenadas quando carregadas pela primeira vez.
+- Offline: o aplicativo abre a última versão armazenada e reutiliza bibliotecas externas previamente acessadas.
+- A instalação e o cache exigem HTTPS (GitHub Pages atende a esse requisito).
 
-## Configuração
-- Nome: PDF Compactador Fácil
-- Nome curto: PDF Fácil
-- Cor do tema: `#002b66`
-- Exibição: `standalone`
-- Escopo e início: raiz do site (`./`)
-- Endereço configurado pelo CNAME: https://pdf-facil.calculojus.app.br/
+## Primeira utilização
+Abra cada ferramenta ao menos uma vez com internet para que suas páginas, scripts e bibliotecas sejam armazenados. Para garantir melhor cobertura, visite Compactar, Juntar, Dividir, Editar, Imagens para PDF e QR Code e Links, incluindo o scanner inteligente se for utilizá-lo.
 
-## Instalar no computador (Chrome/Edge)
-1. Publique os arquivos no GitHub Pages e abra https://pdf-facil.calculojus.app.br/ em uma conexão HTTPS.
-2. Aguarde o navegador oferecer a instalação. Quando o evento de instalação estiver disponível, o botão **Instalar** aparecerá no cabeçalho.
-3. Clique em **Instalar** e confirme.
-4. O PDF Fácil será aberto em uma janela própria. Depois da instalação, o botão deixa de aparecer.
+## Atualizações
+Ao voltar a ficar online, o navegador busca os arquivos atuais. Arquivos locais podem ser servidos do cache enquanto a cópia atualizada é baixada; navegações seguintes usam a versão atual. O cache antigo é limpo quando uma nova versão do Service Worker é ativada.
 
-Se o botão não aparecer, abra o menu do Chrome e procure a opção **Instalar PDF Compactador Fácil** ou **Instalar página como app**, caso o navegador a ofereça.
-
-## Instalar no Android
-1. Abra o site no Chrome.
-2. Quando o botão **Instalar** aparecer, toque nele e confirme.
-3. Se o botão não aparecer, abra o menu ⋮ e escolha **Instalar app** ou **Adicionar à tela inicial**, conforme a versão do navegador.
-
-## iPhone e iPad
-O Safari no iOS não dispara o evento `beforeinstallprompt`. Por isso, o botão automático não aparece. Para adicionar manualmente:
-1. Abra o site no Safari.
-2. Toque em **Compartilhar**.
-3. Escolha **Adicionar à Tela de Início**.
-
-## Observações técnicas
-- Não há service worker, cache offline ou funcionamento sem conexão.
-- O código remove registros antigos de service worker que possam ter ficado de versões anteriores.
-- O botão automático depende do evento `beforeinstallprompt`, oferecido por navegadores compatíveis quando os critérios de instalação forem atendidos.
-- O ícone `assets/logo.png` não existia no ZIP de origem. Os quatro ícones foram criados a partir do conceito visual do documento PDF com setas de compressão, usando a cor do tema solicitada.
-- A instalação e a exibição efetiva do botão no domínio público dependem da publicação HTTPS e do reconhecimento do manifesto pelo navegador.
+## Limitações importantes
+- O modo offline não consegue fornecer arquivos externos que nunca tenham sido carregados anteriormente.
+- O motor Ghostscript/WASM e o OpenCV são dependências externas; precisam ser carregados uma vez online e podem depender de recursos auxiliares próprios. O funcionamento integral offline dessas duas ferramentas ainda precisa ser validado em navegador real.
+- Links externos, WhatsApp e recursos online obviamente exigem conexão.
+- O cache offline não armazena PDFs pessoais nem arquivos que o usuário selecionar ou gerar.

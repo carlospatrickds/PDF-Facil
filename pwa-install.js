@@ -30,6 +30,12 @@
   });
   window.addEventListener("appinstalled",()=>{installPrompt=null;hide();});
   if(standalone())hide();
-  // Remove eventual registro antigo: este projeto não usa service worker nem modo offline.
-  if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});}
+  // Registra o cache offline. A versão publicada é priorizada quando há conexão.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .then(registration => registration.update().catch(() => {}))
+        .catch(error => console.warn("Não foi possível ativar o modo offline:", error));
+    }, { once: true });
+  }
 })();
