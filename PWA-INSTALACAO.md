@@ -26,7 +26,7 @@ O que fica guardado:
 
 ## Instalar no computador (Chrome ou Edge)
 1. Abra https://pdf-facil.calculojus.app.br/ com internet.
-2. Clique em **Instalar**, no topo, e confirme. Em janelas estreitas (até 900 px), o botão fica dentro do menu ☰.
+2. Abra o menu ☰, no topo, clique em **Instalar** (último item) e confirme.
 3. Deixe o app aberto com internet por cerca de um minuto, para guardar o que é usado offline.
 
 Se o botão não aparecer, use o ícone de instalação na barra de endereço ou o menu do navegador.

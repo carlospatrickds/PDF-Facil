@@ -2,21 +2,10 @@
   const button=document.getElementById("pwa-install");
   if(!button)return;
   const menu=document.querySelector(".tools-menu");
-  const panel=menu?.querySelector(".tools-menu-panel");
-  const nav=document.querySelector(".topnav");
-  const mobile=window.matchMedia("(max-width:900px)");
   let installPrompt=null;
   const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
   const hide=()=>{button.classList.remove("is-visible");button.hidden=true;};
   const show=()=>{if(!standalone()){button.hidden=false;button.classList.add("is-visible");}};
-  // No celular e em janelas estreitas (até 900 px), o botão passa a ser uma opção do menu hambúrguer.
-  // No computador, permanece no cabeçalho, antes da navegação principal.
-  const placeButton=()=>{
-    if(mobile.matches&&panel){panel.appendChild(button);button.classList.add("pwa-install-in-menu");}
-    else if(nav){nav.parentNode.insertBefore(button,nav);button.classList.remove("pwa-install-in-menu");}
-  };
-  placeButton();
-  if(mobile.addEventListener)mobile.addEventListener("change",placeButton);else mobile.addListener(placeButton);
   hide();
   window.addEventListener("beforeinstallprompt",event=>{
     event.preventDefault();installPrompt=event;show();

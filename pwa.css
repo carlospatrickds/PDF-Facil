@@ -1,12 +1,10 @@
-/* Instalação PWA — botão discreto no desktop e dentro do menu no celular. */
-.pwa-install-button{display:none;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#002b66;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer}
-.pwa-install-button.is-visible{display:inline-flex}
-.pwa-install-button:hover{background:#eff6ff;border-color:#93c5fd}
-.pwa-install-button svg{width:16px;height:16px;flex:0 0 auto}
-.tools-menu-panel .pwa-install-button.pwa-install-in-menu{width:100%;height:42px;justify-content:flex-start;padding:0 11px;border:0;border-radius:8px;background:#fff;color:#334155;font-size:13px;font-weight:700}
-.tools-menu-panel .pwa-install-button.pwa-install-in-menu:hover{background:#f1f5f9}
-.tools-menu-panel .pwa-install-button.pwa-install-in-menu svg{width:17px;height:17px}
-@media(max-width:900px){.pwa-install-button.pwa-install-in-menu.is-visible{display:flex}}
+/* Instalação PWA — último item do menu sanduíche, visível só quando o navegador oferece. */
+.pwa-install-button{display:none;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 11px;border:0;border-radius:8px;background:#fff;color:#334155;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.pwa-install-button.is-visible{display:flex}
+.pwa-install-button:hover{background:#f1f5f9}
+.pwa-install-button svg{width:15px;height:15px;flex:0 0 auto}
 /* No celular, o nome do site encolhe com reticências em vez de ficar por baixo dos links. */
 @media(max-width:760px){.topbar .brand{flex:1 1 0!important;overflow:hidden}.topbar .brand>span:last-child{min-width:0}.topnav{flex:0 0 auto!important}}
-@media(max-width:350px){.topbar .brand>span:last-child{display:none}}
+/* Em telas pequenas fica só o ícone, para os três links caberem com folga. */
+@media(max-width:400px){.topbar .brand>span:last-child{display:none}.topnav a{padding:0 6px!important;font-size:10px!important}}
+@media(max-width:359px){.topnav{gap:0!important}.topnav a{padding:0 3px!important;font-size:9px!important}}

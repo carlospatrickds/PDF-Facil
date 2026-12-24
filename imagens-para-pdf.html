@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#002b66">
 <title>Imagens para PDF — PDF Compactador Fácil</title>
 <link rel="stylesheet" href="styles.css?v=3.6"><link rel="stylesheet" href="imagens-pdf.css?v=2.1">
-  <link rel="stylesheet" href="nav-shared.css?v=2.0">
+  <link rel="stylesheet" href="nav-shared.css?v=2.1">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="PDF Fácil">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
-<link rel="stylesheet" href="pwa.css?v=1.2">
+<link rel="stylesheet" href="pwa.css?v=1.3">
 </head>
 <body class="images-page">
 <header class="topbar">
-<a class="brand" href="./"><span class="brand-icon">PDF</span><span>PDF Compactador Fácil</span></a><button id="pwa-install" class="pwa-install-button" type="button" hidden aria-label="Instalar PDF Fácil" title="Instalar PDF Fácil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Instalar</span></button>
-<nav class="topnav" aria-label="Ferramentas principais"><a  href="./">Compactar PDF</a><a  href="juntar-pdf.html">Juntar PDFs</a><a  href="dividir-pdf.html">Dividir PDF</a><a  href="editar-pdf.html">Editar PDF</a></nav>
-<div class="tools-menu"><button class="tools-menu-toggle" type="button" aria-expanded="false" aria-controls="tools-menu-panel" aria-label="Abrir outras ferramentas"><span></span><span></span><span></span></button><div class="tools-menu-panel" id="tools-menu-panel"><a class="active" href="imagens-para-pdf.html">▧ <span>Imagens para PDF</span></a><a  href="qr-code-links.html">▦ <span>QR Code e Links</span></a></div></div>
+<a class="brand" href="./"><span class="brand-icon">PDF</span><span>PDF Compactador Fácil</span></a>
+<nav class="topnav" aria-label="Ferramentas principais"><a  href="./">Compactar PDF</a><a  href="juntar-pdf.html">Juntar PDFs</a><a  href="dividir-pdf.html">Dividir PDF</a></nav>
+<div class="tools-menu"><button class="tools-menu-toggle" type="button" aria-expanded="false" aria-controls="tools-menu-panel" aria-label="Abrir outras ferramentas"><span></span><span></span><span></span></button><div class="tools-menu-panel" id="tools-menu-panel"><a  href="editar-pdf.html">✎ <span>Editar PDF</span></a><a class="active" href="imagens-para-pdf.html">▧ <span>Imagens para PDF</span></a><a  href="qr-code-links.html">▦ <span>QR Code e Links</span></a><button id="pwa-install" class="pwa-install-button" type="button" hidden aria-label="Instalar PDF Fácil" title="Instalar PDF Fácil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Instalar</span></button></div></div>
 </header>
 <main class="shell image-shell">
 <section class="intro"><div class="eyebrow">FERRAMENTA GRATUITA · IMAGENS PARA PDF</div><h1>Suas imagens em PDF.<br><em>Do seu jeito.</em></h1><p>Escolha imagens ou fotografe documentos com a câmera. Organize as páginas e crie seu PDF.</p></section>
@@ -50,5 +50,5 @@
 <div id="delete-modal" class="delete-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description"><div class="delete-dialog"><div class="delete-icon" aria-hidden="true">×</div><div class="delete-content"><h2 id="delete-title">Excluir imagem?</h2><p id="delete-description">Deseja realmente excluir esta imagem da lista?</p><div id="delete-filename" class="delete-filename"></div><p class="delete-warning">Esta ação não poderá ser desfeita.</p></div><div class="delete-actions"><button id="delete-cancel" type="button" class="delete-cancel">Cancelar</button><button id="delete-confirm" type="button" class="delete-confirm">Excluir imagem</button></div></div></div>
 <script async src="https://docs.opencv.org/4.x/opencv.js"></script><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="imagens-pdf.js?v=2.1"></script>
 <script src="nav-menu.js?v=1.0"></script>
-<script src="pwa-install.js?v=1.3"></script>
+<script src="pwa-install.js?v=1.4"></script>
 </body></html>
