@@ -11,13 +11,6 @@
   };
   const ENGINE_BASE="https://cdn.jsdelivr.net/gh/laurentmmeyer/ghostscript-pdf-compress.wasm@master/src/lib/";
   let pg={current:0,total:0,t0:0};
-  // Cache offline do motor (service worker); só funciona em HTTPS/localhost.
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
-  let prefetched=false;
-  function prefetchEngine(){
-    if(prefetched||!("serviceWorker" in navigator))return;prefetched=true;
-    navigator.serviceWorker.ready.then(()=>Promise.all(["gs-worker.js","gs-worker.wasm"].map(f=>fetch(ENGINE_BASE+f).catch(()=>{})))).catch(()=>{});
-  }
   const fmtTime=s=>s>=60?Math.floor(s/60)+" min "+(s%60)+" s":s+" s";
   function renderProgress(){
     const el=Math.floor((Date.now()-startedAt)/1000);
@@ -50,7 +43,7 @@
   function choose(f){
     if(!f)return;
     if(f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf")){alert("Selecione um arquivo PDF.");return}
-    selected=f;prefetchEngine();clearResult();$("file-name").textContent=f.name;$("file-size").textContent=size(f.size);
+    selected=f;clearResult();$("file-name").textContent=f.name;$("file-size").textContent=size(f.size);
     card.classList.remove("hidden");drop.classList.add("hidden");compress.disabled=false;$("progress-area").classList.add("hidden");
   }
   function reset(){

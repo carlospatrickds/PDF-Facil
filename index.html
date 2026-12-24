@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172554">
+  <meta name="theme-color" content="#002b66">
   <title>PDF Compactador Fácil</title>
   <link rel="stylesheet" href="styles.css?v=3.6">
   <link rel="stylesheet" href="nav-shared.css?v=2.0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PDF Fácil">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+<link rel="stylesheet" href="pwa.css?v=1.0">
 </head>
 <body>
   <header class="topbar">
-<a class="brand" href="./"><span class="brand-icon">PDF</span><span>PDF Compactador Fácil</span></a>
+<a class="brand" href="./"><span class="brand-icon">PDF</span><span>PDF Compactador Fácil</span></a><button id="pwa-install" class="pwa-install-button" type="button" hidden aria-label="Instalar PDF Fácil" title="Instalar PDF Fácil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Instalar</span></button>
 <nav class="topnav" aria-label="Ferramentas principais"><a class="active" href="./">Compactar PDF</a><a  href="juntar-pdf.html">Juntar PDFs</a><a  href="dividir-pdf.html">Dividir PDF</a><a  href="editar-pdf.html">Editar PDF</a></nav>
 <div class="tools-menu"><button class="tools-menu-toggle" type="button" aria-expanded="false" aria-controls="tools-menu-panel" aria-label="Abrir outras ferramentas"><span></span><span></span><span></span></button><div class="tools-menu-panel" id="tools-menu-panel"><a  href="imagens-para-pdf.html">▧ <span>Imagens para PDF</span></a><a  href="qr-code-links.html">▦ <span>QR Code e Links</span></a></div></div>
 </header>
@@ -86,5 +94,6 @@
   </main>
   <script src="app.js"></script>
 <script src="nav-menu.js?v=1.0"></script>
+<script src="pwa-install.js?v=1.0"></script>
 </body>
 </html>

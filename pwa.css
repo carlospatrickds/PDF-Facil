@@ -1,0 +1,7 @@
+/* Instalação PWA — botão discreto e responsivo */
+.pwa-install-button{display:none;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#002b66;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer}
+.pwa-install-button.is-visible{display:inline-flex}
+.pwa-install-button:hover{background:#eff6ff;border-color:#93c5fd}
+.pwa-install-button svg{width:16px;height:16px;flex:0 0 auto}
+@media(max-width:760px){.pwa-install-button{width:34px;height:34px;padding:0;border-radius:8px;gap:0;font-size:0}.pwa-install-button svg{width:17px;height:17px}}
+@media(max-width:390px){.topbar{gap:6px!important}.topbar .brand>span:last-child{max-width:78px!important}.topnav a{padding:0 4px!important;font-size:8px!important}.pwa-install-button{width:30px;height:32px}.tools-menu-toggle{width:32px!important;height:32px!important}}
