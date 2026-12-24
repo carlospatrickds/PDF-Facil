@@ -1,18 +1,48 @@
-# PDF Compactador Fácil — PWA com modo offline
+# PDF Compactador Fácil — PWA
 
-## Comportamento
-- Online: as páginas HTML são obtidas da publicação atual; arquivos estáticos usam cache com atualização em segundo plano. Bibliotecas externas são armazenadas quando carregadas pela primeira vez.
-- Offline: o aplicativo abre a última versão armazenada e reutiliza bibliotecas externas previamente acessadas.
-- A instalação e o cache exigem HTTPS (GitHub Pages atende a esse requisito).
+O site pode ser instalado pelo navegador, abre em janela própria e funciona com ou sem internet.
 
-## Primeira utilização
-Abra cada ferramenta ao menos uma vez com internet para que suas páginas, scripts e bibliotecas sejam armazenados. Para garantir melhor cobertura, visite Compactar, Juntar, Dividir, Editar, Imagens para PDF e QR Code e Links, incluindo o scanner inteligente se for utilizá-lo.
+## Configuração
+- Nome: PDF Compactador Fácil
+- Nome curto: PDF Fácil
+- Cor do tema: `#002b66`
+- Exibição: `standalone`
+- Endereço (CNAME): https://pdf-facil.calculojus.app.br/
 
-## Atualizações
-Ao voltar a ficar online, o navegador busca os arquivos atuais. Arquivos locais podem ser servidos do cache enquanto a cópia atualizada é baixada; navegações seguintes usam a versão atual. O cache antigo é limpo quando uma nova versão do Service Worker é ativada.
+## Como funciona com e sem internet
+- **Com internet:** cada página, CSS e JS é conferido no servidor ao abrir. O usuário recebe a versão publicada mais recente e a cópia offline é renovada em seguida.
+- **Sem internet:** é usada a última cópia guardada no aparelho.
+- **Internet travada:** se o servidor não responder em 5 segundos, é usada a cópia guardada.
+- **App já aberto:** a versão nova entra quando o usuário troca de página, recarrega ou reabre o app.
 
-## Limitações importantes
-- O modo offline não consegue fornecer arquivos externos que nunca tenham sido carregados anteriormente.
-- O motor Ghostscript/WASM e o OpenCV são dependências externas; precisam ser carregados uma vez online e podem depender de recursos auxiliares próprios. O funcionamento integral offline dessas duas ferramentas ainda precisa ser validado em navegador real.
-- Links externos, WhatsApp e recursos online obviamente exigem conexão.
-- O cache offline não armazena PDFs pessoais nem arquivos que o usuário selecionar ou gerar.
+O que fica guardado:
+- Na primeira visita: todas as páginas e as bibliotecas leves (cerca de 2 MB).
+- Depois de instalar: também o motor de compactação (cerca de 14 MB) e o OpenCV (usado na câmera). Sem instalar, eles são guardados na primeira vez que a ferramenta é usada.
+
+## Publicar uma nova versão
+1. Envie os arquivos alterados ao GitHub, como sempre. Não é preciso mexer no `sw.js`.
+2. Se criar uma página ou arquivo novo, inclua o nome na lista `SITE_FILES` do `sw.js`.
+3. Se trocar a versão de uma biblioteca externa, atualize o endereço em `LIB_FILES` do `sw.js`.
+
+## Instalar no computador (Chrome ou Edge)
+1. Abra https://pdf-facil.calculojus.app.br/ com internet.
+2. Clique em **Instalar**, no topo, e confirme. Em janelas estreitas (até 900 px), o botão fica dentro do menu ☰.
+3. Deixe o app aberto com internet por cerca de um minuto, para guardar o que é usado offline.
+
+Se o botão não aparecer, use o ícone de instalação na barra de endereço ou o menu do navegador.
+
+## Instalar no Android (Chrome)
+1. Abra o site com internet.
+2. Toque no menu ☰ e em **Instalar**. Confirme.
+3. Abra o app uma vez com internet e aguarde cerca de um minuto.
+
+Se a opção não aparecer, abra o menu ⋮ do Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**.
+
+## Instalar no iPhone e iPad (Safari)
+O Safari não oferece a instalação por botão; por isso ele não aparece.
+1. Abra o site no Safari.
+2. Toque em **Compartilhar** e em **Adicionar à Tela de Início**.
+3. Abra o app pelo ícone uma vez, com internet, e aguarde cerca de um minuto.
+
+## Ícones
+O arquivo `assets/logo.png` não existe no repositório. Os quatro ícones em `assets/icons` usam o desenho do documento com setas de compressão que o projeto já tinha.

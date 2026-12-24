@@ -4,12 +4,12 @@
   const menu=document.querySelector(".tools-menu");
   const panel=menu?.querySelector(".tools-menu-panel");
   const nav=document.querySelector(".topnav");
-  const mobile=window.matchMedia("(max-width:760px)");
+  const mobile=window.matchMedia("(max-width:900px)");
   let installPrompt=null;
   const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
   const hide=()=>{button.classList.remove("is-visible");button.hidden=true;};
   const show=()=>{if(!standalone()){button.hidden=false;button.classList.add("is-visible");}};
-  // No celular, o botão passa a ser uma opção do menu hambúrguer.
+  // No celular e em janelas estreitas (até 900 px), o botão passa a ser uma opção do menu hambúrguer.
   // No computador, permanece no cabeçalho, antes da navegação principal.
   const placeButton=()=>{
     if(mobile.matches&&panel){panel.appendChild(button);button.classList.add("pwa-install-in-menu");}
@@ -30,12 +30,13 @@
   });
   window.addEventListener("appinstalled",()=>{installPrompt=null;hide();});
   if(standalone())hide();
-  // Registra o cache offline. A versão publicada é priorizada quando há conexão.
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" })
-        .then(registration => registration.update().catch(() => {}))
-        .catch(error => console.warn("Não foi possível ativar o modo offline:", error));
-    }, { once: true });
+  // Funcionamento offline: com internet usa a versão publicada; sem internet, a cópia guardada (ver sw.js).
+  if("serviceWorker" in navigator){
+    const prepareOffline=installed=>navigator.serviceWorker.ready
+      .then(registration=>registration.active.postMessage({type:"prepare-offline",installed})).catch(()=>{});
+    navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Modo offline indisponível:",error));
+    prepareOffline(standalone());
+    window.addEventListener("appinstalled",()=>prepareOffline(true));
+    if(standalone())navigator.storage?.persist?.().catch(()=>{});
   }
 })();
